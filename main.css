@@ -173,3 +173,110 @@ dialog{padding:22px}
 @media(min-width:521px) and (max-width:990px){.cards:not(#results):has(article:nth-child(3)){grid-template-columns:repeat(3,1fr)}}
 @media(min-width:991px) and (max-width:1120px){nav{gap:15px}nav a{font-size:14px}}
 @media(min-width:801px) and (max-width:990px){.hero h1{font-size:6vw}.hero p{max-width:37vw}.hero img{object-position:48%}}
+
+/* Vidur motion */
+.hero{overflow:hidden;isolation:isolate}
+.hero .sunrise{display:block;position:absolute;inset:0;z-index:-2;overflow:hidden}
+.sunrise img{z-index:0;display:block}
+.sunrise:after{content:"";position:absolute;inset:0;background:linear-gradient(127deg,transparent 28%,#ffdb8b25 44%,transparent 59%);mix-blend-mode:screen;opacity:0}
+.steam{position:absolute;pointer-events:none;stroke-width:9;filter:blur(4px);opacity:0}
+.steam path{transform-origin:center bottom}
+.sketch{aspect-ratio:1.16;overflow:hidden;mix-blend-mode:multiply;margin-bottom:20px}
+.sketch img{display:block;width:300%;margin-top:-6%}
+.gallery{display:flex;gap:10px;margin-top:14px}
+.gallery button{width:72px;padding:3px;border:1px solid transparent}
+.gallery [aria-pressed=true]{border-color:#84571d}
+.art.scene-photo img,.split .art.scene-photo img{width:100%;object-fit:cover}
+.journey{position:relative}
+.rail{position:absolute;left:4%;width:2px;background:#b68e4845;pointer-events:none}
+.rail div{background:#ac7b30;height:100%;transform-origin:top}
+.rail i{position:absolute;left:1px;transform:translate(-50%,-50%);width:13px;height:13px;border:2px solid #ab803e;border-radius:50%;background:var(--paper)}
+.rail .lit{background:#a36d27;box-shadow:0 0 0 5px #fff4d8ac}
+.journey .story{padding-left:8%}
+.journey .prose{padding-inline:9%;max-width:1100px}
+.broadcast{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:6%;margin-bottom:54px}
+.broadcast h2{font-size:clamp(38px,4vw,68px);margin:10px 0}
+.wave{width:100%;height:auto;stroke:#ad792d;stroke-width:1.6}
+.receiver{position:relative;display:grid;grid-template-columns:1.05fr 1fr;grid-template-rows:1fr 1fr;gap:8%;padding:6%;aspect-ratio:1.65;border-radius:9% / 14%;background:repeating-linear-gradient(3deg,#380c0112 0 1px,transparent 2px 5px),linear-gradient(150deg,#562b12,#bc8147 37%,#5d2b12 90%);box-shadow:inset 0 1px 3px #ffd68a,inset 0 -7px 9px #321806,0 14px 16px -9px #57311090}
+.speaker{grid-row:span 2;border-radius:50%;background:radial-gradient(#362211 35%,transparent 42%) 0 0/5px 5px,#bb925b;border:4px ridge #caa463;box-shadow:inset 0 0 14px #271609}
+.scale{color:#fbdc9d;background:repeating-linear-gradient(90deg,#ebc784 0 1px,transparent 1px 6px) bottom/100% 25% no-repeat,#20291d;position:relative;font:clamp(7px,.66vw,11px) monospace;display:grid;place-items:center;border:3px ridge #cda761}
+.scale:after{content:'';position:absolute;background:#ef7b47;left:68%;width:2px;height:100%}
+.dials{display:flex;align-items:center;justify-content:space-around}
+.dials i{width:37%;aspect-ratio:1;border-radius:50%;background:linear-gradient(90deg,transparent 48%,#321604 48% 54%,transparent 54%) center top/100% 30% no-repeat,conic-gradient(#986028,#fadd9e,#875222,#fbda94,#986028);border:3px ridge #cd9b55;box-shadow:2px 4px 4px #30160799;transform:rotate(45deg)}
+.flying{position:fixed;inset:0 auto auto 0;width:60px;pointer-events:none;overflow:hidden;border-radius:50%;box-shadow:0 4px 12px #25190342;z-index:20}
+dialog .flying{position:fixed}
+#radio .cta{margin-right:20px}
+@media(max-width:800px){
+ .hero .sunrise{position:relative;order:2;width:100%;height:64vw;margin-top:-10px;mask-image:linear-gradient(transparent,#000 20%)}
+ .sunrise img{margin:0;width:100%;height:100%;mask-image:none}
+ .journey .prose,.journey .story{padding-left:10%;padding-right:5%}
+ .journey .story div{padding-inline:0}
+ .broadcast{grid-template-columns:1fr;gap:12px;margin-bottom:30px}
+ .receiver{width:min(84%,295px);margin:auto}
+ .scale{font-size:9px}.wave{max-height:54px}
+ .journey .link{white-space:normal}
+ .rail{left:4.5%}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes light{from{filter:brightness(.76)}to{filter:brightness(1)}}
+ @keyframes sun{0%{transform:translateX(24%);opacity:0}50%{opacity:1}100%{transform:translateX(-16%);opacity:0}}
+ @keyframes curl{0%{opacity:0;transform:translateY(26px) scaleY(.65)}35%{opacity:.29}100%{opacity:0;transform:translate(-16px,-50px) scaleY(1.06)}}
+ @keyframes rise{from{opacity:0;translate:0 12px}to{opacity:1;translate:0}}
+ @keyframes paint{from{clip-path:inset(0 100% 0 0);opacity:.5}to{clip-path:inset(0);opacity:1}}
+ @keyframes tune{from{transform:rotate(-96deg)}}
+ @keyframes scan{from{left:8%}}
+ @keyframes beat{0%{transform:scaleY(.1)}60%{transform:scaleY(1.24)}}
+ @keyframes slideIn{from{transform:translateX(100%)}}
+ @keyframes shade{from{opacity:0}}
+ .sunrise img{animation:light 1s ease-out}
+ .sunrise:after{animation:sun 1.6s ease-out}
+ .steam{opacity:1}
+ .steam path{animation:curl 2s ease-out 2;opacity:0}
+ .steam path:nth-child(2){animation-delay:.52s}
+ .steam path:nth-child(3){animation-delay:.87s}
+ .hero h1{animation:rise .6s ease-out both}
+ .hero p{animation:rise .5s .12s ease-out both}
+ .arrive{animation:rise .4s ease-out}
+ .sketch.arrive,.story>img.arrive,.wide.arrive{animation:paint .85s cubic-bezier(.2,.7,.25,1)}
+ .arrive .dials i:first-child{animation:tune 1.2s ease-in-out}
+ .arrive .scale:after{animation:scan 1.2s ease-in-out}
+ .arrive .wave path:not(:first-child){transform-origin:center;animation:beat .55s var(--delay) both}
+ .rail i{transition:background .24s,box-shadow .24s}
+ dialog[open]{animation:slideIn .32s cubic-bezier(.18,.76,.27,1)}
+ dialog[open]::backdrop{animation:shade .3s}
+ .cta{transition:box-shadow .3s,color .25s}
+ .cta:hover{box-shadow:inset 0 -70px #693325;color:white}
+ .hero .cta:hover{box-shadow:inset 0 -70px #e6c78b;color:#202f25}
+ @view-transition{navigation:auto}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .cards .art{transition:transform .38s,box-shadow .38s}
+ .cards article:hover .art{transform:translateY(-5px) rotate(-.65deg);box-shadow:0 13px 21px -14px #43371d88}
+ .cards article button{transition:background .25s,color .25s,padding .25s}
+ .cards article:hover button,.cards article button:focus-visible{padding-inline:14px;background:var(--wine);color:white}
+}
+@media(prefers-reduced-motion:reduce){.rail div{transform:none!important}.rail i{background:#ab803e}.cards article a:hover img{scale:1}}
+
+.flying[popover]{margin:0;padding:0;border:0;inset:0 auto auto 0}
+.festivals{padding-bottom:0}
+.journey #radio{padding-top:4vw}
+
+.rail:after{content:"";position:absolute;top:100%;left:0;width:var(--reach);height:2px;background:#ac7b30;transform-origin:left}
+.wave{display:block}
+.flavour{display:none}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.cards article>a{display:block;position:relative}
+.flavour{display:flex;align-items:center;gap:7px;position:absolute;top:12px;right:10px;background:#fffbf0;color:var(--ink);padding:7px 9px;font-size:12px;opacity:0;transform:translateY(8px);transition:opacity .26s,transform .32s}
+.flavour svg{width:16px;height:16px}
+.cards article:has(.tag) .flavour{top:46px}
+.cards article:hover .flavour,.cards article:focus-within .flavour{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:no-preference){
+.rail:after{transform:scaleX(0);transition:transform .35s ease}
+.rail.connected:after{transform:scaleX(1)}
+.journey:has(.rail:not(.connected)) .wave path{animation:none;transform-origin:center;transform:scaleY(.05)}
+.journey:has(.connected) .arrive .wave path:not(:first-child){animation-delay:calc(.32s + var(--delay))}
+}
+@media(max-width:800px){.wave{max-height:none}}
+
